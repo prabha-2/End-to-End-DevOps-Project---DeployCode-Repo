@@ -1,0 +1,32 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: lwm-alpha
+  labels:
+    app: lwm-alpha
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: lwm-alpha
+  template:
+    metadata:
+      labels:
+        app: lwm-alpha
+    spec:
+      containers:
+        - name: cont1
+          image: <aws-account-id>.dkr.ecr.<region>.amazonaws.com/lwm-alpha:latest
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 80
+          resources:
+            requests:
+              cpu: "100m"
+              memory: "128Mi"
+            limits:
+              cpu: "500m"
+              memory: "256Mi"
+          env:
+            - name: ENV
+              value: "dev"
